@@ -2,7 +2,7 @@
 
 # Land BnB | Backend
 
-**API REST para la gestión de alojamientos y reservas de hospedaje.**
+**REST API for accommodation and booking management.**
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.5-6DB33F?logo=springboot&logoColor=white)
@@ -10,53 +10,53 @@
 ![Gradle](https://img.shields.io/badge/Gradle-Build-02303A?logo=gradle&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL--2.0-blue)
 
-[Documentación de la API](landbnb/src/main/resources/landbnb.yaml) · [Documentación en inglés](landbnb/src/main/resources/landbnb_en.yaml) · [Licencia](LICENSE)
+[API Documentation (EN)](landbnb/src/main/resources/landbnb_en.yaml) · [API Documentation (ES)](landbnb/src/main/resources/landbnb.yaml) · [License](LICENSE)
 
 </div>
 
-## Descripción
+## Overview
 
-**Land BnB** es el backend de una plataforma de alojamiento que permite gestionar propiedades, consultar disponibilidad y administrar reservas; también incorpora autenticación de usuarios, perfiles de anfitriones, reseñas y almacenamiento de imágenes. El proyecto expone una API REST desarrollada con **Java 21 y Spring Boot**; su arquitectura separa los controladores, servicios, modelos, repositorios y objetos de transferencia de datos (DTO), lo que facilita el mantenimiento y la incorporación de nuevas funcionalidades.
+**Land BnB** is the backend of an accommodation booking platform designed to manage properties, availability and reservations; it also provides user authentication, host profiles, reviews and image storage. The project exposes a REST API built with **Java 21 and Spring Boot**. Its layered architecture separates controllers, services, models, repositories and data transfer objects (DTOs) to improve maintainability and extensibility.
 
-El sistema contempla dos roles principales, **USER** y **HOST**; las operaciones que requieren autenticación utilizan tokens JWT y se encuentran protegidas mediante Spring Security.
+The system supports two main roles, **USER** and **HOST**; protected operations rely on JWT authentication and Spring Security authorization.
 
-## Funcionalidades
+## Features
 
-| Módulo | Funcionalidades |
+| Module | Features |
 | --- | --- |
-| Autenticación | Registro, inicio de sesión, recuperación y restablecimiento de contraseña mediante correo electrónico. |
-| Usuarios | Consulta y actualización del perfil, cambio de contraseña, conversión a anfitrión y eliminación de cuenta. |
-| Alojamientos | Publicación, edición y eliminación de propiedades; consulta de detalles, búsqueda con filtros y paginación. |
-| Reservas | Creación, consulta, confirmación y cancelación de reservas; seguimiento de estados y consulta de fechas no disponibles. |
-| Favoritos | Adición y eliminación de alojamientos favoritos; consulta de propiedades guardadas. |
-| Reseñas | Publicación, consulta y eliminación de comentarios; respuestas de anfitriones. |
-| Imágenes | Carga de imágenes a Cloudinary y eliminación por anfitriones; validación de formato y tamaño. |
-| Métricas | Consulta de indicadores relacionados con los alojamientos de un anfitrión. |
-| Procesamiento programado | Actualización automática de reservas finalizadas mediante tareas programadas. |
+| Authentication | Account registration, login and email-based password recovery and reset. |
+| Users | Profile management, password changes, host role activation and account deletion. |
+| Accommodations | Property creation, editing and deletion; property details, filtered search and pagination. |
+| Bookings | Booking creation, retrieval, confirmation and cancellation; status tracking and unavailable dates. |
+| Favorites | Adding, removing and retrieving saved accommodations. |
+| Reviews | Creating, retrieving and deleting reviews; host replies. |
+| Images | Cloudinary image uploads and host-only deletion; file format and size validation. |
+| Metrics | Access to accommodation-related performance indicators for hosts. |
+| Scheduled processing | Automatic completion of past bookings through scheduled tasks. |
 
-Los estados definidos para las reservas son `PENDING`, `CONFIRMED`, `CANCELLED` y `COMPLETED`; permiten diferenciar las solicitudes pendientes, las reservas confirmadas, las cancelaciones y las estadías completadas.
+Booking statuses include `PENDING`, `CONFIRMED`, `CANCELLED` and `COMPLETED`.
 
-## Tecnologías
+## Technology Stack
 
-| Tecnología | Uso |
+| Technology | Purpose |
 | --- | --- |
-| Java 21 | Lenguaje de programación. |
-| Spring Boot 3.5.5 | Desarrollo de la API REST. |
-| Spring Web | Controladores y solicitudes HTTP. |
-| Spring Security | Autorización, autenticación y protección de rutas. |
-| JWT (JJWT 0.13.0) | Autenticación basada en tokens. |
-| Spring Data JPA / Hibernate | Persistencia y acceso a datos. |
-| MySQL | Base de datos relacional. |
-| Gradle | Gestión de dependencias y construcción. |
-| MapStruct y Lombok | Conversión de objetos y reducción de código repetitivo. |
-| Cloudinary | Almacenamiento de imágenes. |
-| Simple Java Mail | Envío de correos electrónicos. |
-| JUnit y Spring Boot Test | Pruebas unitarias y de integración. |
-| H2 | Base de datos en memoria para pruebas. |
-| Docker | Empaquetado y ejecución en contenedores. |
-| OpenAPI 3.0.3 | Especificación de los contratos HTTP de la API. |
+| Java 21 | Programming language. |
+| Spring Boot 3.5.5 | REST API development. |
+| Spring Web | REST controllers and HTTP requests. |
+| Spring Security | Authentication and authorization. |
+| JWT (JJWT 0.13.0) | Token-based authentication. |
+| Spring Data JPA / Hibernate | Data persistence and access. |
+| MySQL | Relational database. |
+| Gradle | Dependency management and builds. |
+| MapStruct and Lombok | Object mapping and boilerplate reduction. |
+| Cloudinary | Cloud-based image storage. |
+| Simple Java Mail | Email delivery. |
+| JUnit and Spring Boot Test | Unit and integration testing. |
+| H2 | In-memory database for testing. |
+| Docker | Containerized builds and execution. |
+| OpenAPI 3.0.3 | API contract specification. |
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 land-bnb/
@@ -71,111 +71,111 @@ land-bnb/
     └── src/
         ├── main/
         │   ├── java/com/labndbnb/landbnb/
-        │   │   ├── controller/    # Endpoints REST
-        │   │   ├── dto/           # Objetos de transferencia de datos
-        │   │   ├── exceptions/    # Manejo de errores
-        │   │   ├── mappers/       # Conversión entre entidades y DTO
-        │   │   ├── model/         # Entidades y enumeraciones
-        │   │   ├── security/      # Autenticación y autorización
-        │   │   └── service/       # Lógica de negocio y tareas programadas
+        │   │   ├── controller/    # REST endpoints
+        │   │   ├── dto/           # Data transfer objects
+        │   │   ├── exceptions/    # Error handling
+        │   │   ├── mappers/       # Entity and DTO mapping
+        │   │   ├── model/         # Entities and enums
+        │   │   ├── security/      # Authentication and authorization
+        │   │   └── service/       # Business logic and scheduled tasks
         │   └── resources/
         │       ├── application.properties
         │       ├── landbnb.yaml
         │       └── landbnb_en.yaml
         └── test/
-            ├── java/             # Pruebas unitarias e integración
-            └── resources/        # Configuración de pruebas
+            ├── java/             # Unit and integration tests
+            └── resources/        # Test configuration
 ```
 
-## Requisitos previos
+## Prerequisites
 
-Para ejecutar la aplicación localmente se requiere **JDK 21**, **MySQL**, **Git** y acceso a los servicios externos configurados; Gradle no necesita instalarse por separado porque el repositorio incluye Gradle Wrapper. También se requieren credenciales de Cloudinary y una cuenta de correo con configuración SMTP; se utilizan para administrar imágenes y recuperar contraseñas.
+Local execution requires JDK 21, MySQL, Git and credentials for the configured external services; a separate Gradle installation is not required because the repository includes the Gradle Wrapper. Cloudinary and SMTP credentials are required for image management and password recovery.
 
-## Instalación y ejecución
+## Getting Started
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/St0rm20/land-bnb.git
 cd land-bnb/landbnb
 ```
 
-### 2. Preparar la base de datos
+### 2. Set up the database
 
-Crear una base de datos de MySQL para la aplicación; por ejemplo, desde el cliente de MySQL.
+Create a MySQL database using the following SQL statement.
 
 ```sql
 CREATE DATABASE landbnb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-La configuración del proyecto utiliza por defecto `spring.jpa.hibernate.ddl-auto=update`; Hibernate puede actualizar el esquema a partir de las entidades al iniciar la aplicación. En entornos productivos se recomienda controlar los cambios de esquema mediante migraciones versionadas.
+The default configuration uses `spring.jpa.hibernate.ddl-auto=update`; Hibernate can update the database schema from the entity definitions at startup. Versioned database migrations are recommended for production environments.
 
-### 3. Configurar las variables de entorno
+### 3. Configure environment variables
 
-El archivo `src/main/resources/application.properties` obtiene la conexión a la base de datos, la clave JWT y las credenciales de servicios externos a través de variables de entorno; no deben almacenarse contraseñas reales en el repositorio.
+The `src/main/resources/application.properties` file reads database settings, the JWT signing secret and external service credentials from environment variables; actual credentials must not be committed to the repository.
 
-| Variable | Descripción |
+| Variable | Description |
 | --- | --- |
-| `MYSQLHOST` | Dirección del servidor MySQL. |
-| `MYSQLPORT` | Puerto de MySQL, normalmente `3306`. |
-| `MYSQLDATABASE` | Nombre de la base de datos. |
-| `MYSQLUSER` | Usuario de MySQL, `root` por defecto. |
-| `MYSQLPASSWORD` | Contraseña de MySQL. |
-| `PASSWORD_SPRING` | Secreto utilizado para firmar o validar tokens JWT. |
-| `MAIL_PASSWORD` | Contraseña o clave de aplicación del servicio SMTP configurado. |
-| `CLOUD_NAME` | Nombre del entorno de Cloudinary. |
-| `CLOUD_API_KEY` | Clave de API de Cloudinary. |
-| `CLOUD_API_SECRET` | Secreto de API de Cloudinary. |
-| `CORS_ORIGINS` | Orígenes permitidos para solicitudes del frontend, por defecto `http://localhost:4200`. |
-| `DDL_AUTO` | Estrategia de actualización del esquema, por defecto `update`. |
-| `SQL_INIT_MODE` | Inicialización SQL, por defecto `never`. |
-| `SECURITY_LOG_LEVEL` | Nivel de registro de Spring Security, por defecto `INFO`. |
+| `MYSQLHOST` | MySQL server hostname. |
+| `MYSQLPORT` | MySQL port, typically `3306`. |
+| `MYSQLDATABASE` | Database name. |
+| `MYSQLUSER` | MySQL username, defaults to `root`. |
+| `MYSQLPASSWORD` | MySQL password. |
+| `PASSWORD_SPRING` | JWT signing and verification secret. |
+| `MAIL_PASSWORD` | SMTP password or application password. |
+| `CLOUD_NAME` | Cloudinary cloud name. |
+| `CLOUD_API_KEY` | Cloudinary API key. |
+| `CLOUD_API_SECRET` | Cloudinary API secret. |
+| `CORS_ORIGINS` | Allowed frontend origins, defaults to `http://localhost:4200`. |
+| `DDL_AUTO` | Schema management strategy, defaults to `update`. |
+| `SQL_INIT_MODE` | SQL initialization mode, defaults to `never`. |
+| `SECURITY_LOG_LEVEL` | Spring Security logging level, defaults to `INFO`. |
 
-Ejemplo de configuración en Linux o macOS; reemplazar los valores de ejemplo por las credenciales correspondientes.
+Example configuration for Linux or macOS. Replace the placeholders with the appropriate credentials.
 
 ```bash
 export MYSQLHOST=localhost
 export MYSQLPORT=3306
 export MYSQLDATABASE=landbnb
 export MYSQLUSER=root
-export MYSQLPASSWORD='CAMBIAR_CONTRASENA'
-export PASSWORD_SPRING='CAMBIAR_POR_UN_SECRETO_LARGO_Y_ALEATORIO'
-export MAIL_PASSWORD='CAMBIAR_CLAVE_SMTP'
-export CLOUD_NAME='CAMBIAR_CLOUD_NAME'
-export CLOUD_API_KEY='CAMBIAR_API_KEY'
-export CLOUD_API_SECRET='CAMBIAR_API_SECRET'
+export MYSQLPASSWORD='YOUR_DATABASE_PASSWORD'
+export PASSWORD_SPRING='YOUR_LONG_RANDOM_JWT_SECRET'
+export MAIL_PASSWORD='YOUR_SMTP_PASSWORD'
+export CLOUD_NAME='YOUR_CLOUD_NAME'
+export CLOUD_API_KEY='YOUR_API_KEY'
+export CLOUD_API_SECRET='YOUR_API_SECRET'
 export CORS_ORIGINS='http://localhost:4200'
 ```
 
-**Nota.** El servidor SMTP está configurado para Gmail en `application.properties`; para utilizar otro proveedor de correo se deben ajustar los parámetros correspondientes.
+**Note.** SMTP is configured for Gmail in `application.properties`; using a different provider requires adjusting the corresponding settings.
 
-### 4. Iniciar la aplicación
+### 4. Run the application
 
-En Linux o macOS.
+Linux or macOS:
 
 ```bash
 ./gradlew bootRun
 ```
 
-En Windows.
+Windows:
 
 ```powershell
 .\gradlew.bat bootRun
 ```
 
-De manera predeterminada, Spring Boot se inicia en `http://localhost:8080`; las rutas de negocio se encuentran bajo el prefijo `/api`.
+By default, the application runs at `http://localhost:8080`; API routes use the `/api` prefix.
 
-## Ejecución con Docker
+## Running with Docker
 
-El repositorio incluye un `Dockerfile` de varias etapas que compila la aplicación mediante Gradle y ejecuta el archivo JAR sobre Java 21; la conexión MySQL y las credenciales deben proporcionarse mediante variables de entorno.
+The repository includes a multi-stage Dockerfile that builds the application with Gradle and runs the resulting JAR on Java 21; database settings and service credentials must be supplied as environment variables.
 
-Desde la carpeta `landbnb/`, construir la imagen.
+Build the image from the `landbnb/` directory.
 
 ```bash
 docker build -t landbnb-api .
 ```
 
-Ejemplo de ejecución utilizando un archivo local de variables llamado `.env`, creado fuera del control de versiones.
+Run the container using a locally created `.env` file containing the required variables in `KEY=value` format. Keep this file out of version control.
 
 ```bash
 docker run --rm --name landbnb-api \
@@ -184,84 +184,84 @@ docker run --rm --name landbnb-api \
   landbnb-api
 ```
 
-**Importante.** En un contenedor, `localhost` apunta al propio contenedor; `MYSQLHOST` debe referirse a un servidor MySQL accesible desde la red de Docker. No se incluye un archivo `docker-compose.yml` en el repositorio.
+**Important.** Inside a container, `localhost` refers to the container itself; `MYSQLHOST` must point to a MySQL server reachable from the Docker network. A Docker Compose configuration is not included in the repository.
 
-## API REST
+## REST API
 
-La API utiliza el prefijo `/api` y expone las siguientes rutas principales; los endpoints restringidos requieren autenticación mediante un token JWT.
+The API exposes the following main endpoints; protected routes require a valid JWT.
 
-| Método | Endpoint | Descripción |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `POST` | `/api/auth/register` | Registrar una cuenta. |
-| `POST` | `/api/auth/login` | Iniciar sesión y obtener el token JWT. |
-| `POST` | `/api/auth/forgot-password` | Solicitar recuperación de contraseña. |
-| `POST` | `/api/auth/reset-password` | Restablecer contraseña. |
-| `GET` | `/api/users/profile` | Consultar el perfil autenticado. |
-| `PUT` | `/api/users/profile` | Actualizar el perfil. |
-| `POST` | `/api/users/become-host` | Solicitar el cambio al rol de anfitrión. |
-| `GET` | `/api/accommodations` | Consultar alojamientos con paginación. |
-| `GET` | `/api/accommodations/{id}` | Consultar un alojamiento específico. |
-| `POST` | `/api/accommodations/search` | Buscar alojamientos mediante filtros. |
-| `POST` | `/api/accommodations` | Publicar un alojamiento, requiere `HOST`. |
-| `GET` | `/api/accommodations/favorites` | Consultar alojamientos favoritos. |
-| `GET` | `/api/accommodations/{id}/metrics` | Consultar métricas de un alojamiento, requiere `HOST`. |
-| `POST` | `/api/booking` | Crear una reserva. |
-| `GET` | `/api/booking/user` | Consultar reservas propias. |
-| `GET` | `/api/booking/host` | Consultar reservas recibidas, requiere `HOST`. |
-| `POST` | `/api/booking/{id}/confirm` | Confirmar una reserva, requiere `HOST`. |
-| `POST` | `/api/booking/{id}/cancel` | Cancelar una reserva. |
-| `POST` | `/api/comments` | Publicar una reseña. |
-| `GET` | `/api/comments/accommodation/{AccommodationsId}` | Consultar reseñas de un alojamiento. |
-| `POST` | `/api/comments/reply` | Responder una reseña, requiere `HOST`. |
-| `POST` | `/api/images` | Subir una imagen autenticada. |
-| `DELETE` | `/api/images?id={id}` | Eliminar una imagen, requiere `HOST`. |
+| `POST` | `/api/auth/register` | Register an account. |
+| `POST` | `/api/auth/login` | Authenticate and obtain a JWT. |
+| `POST` | `/api/auth/forgot-password` | Request password recovery. |
+| `POST` | `/api/auth/reset-password` | Reset a password. |
+| `GET` | `/api/users/profile` | Retrieve the authenticated user's profile. |
+| `PUT` | `/api/users/profile` | Update the user profile. |
+| `POST` | `/api/users/become-host` | Activate the host role. |
+| `GET` | `/api/accommodations` | Retrieve paginated accommodations. |
+| `GET` | `/api/accommodations/{id}` | Retrieve accommodation details. |
+| `POST` | `/api/accommodations/search` | Search accommodations using filters. |
+| `POST` | `/api/accommodations` | Create an accommodation; requires `HOST`. |
+| `GET` | `/api/accommodations/favorites` | Retrieve favorite accommodations. |
+| `GET` | `/api/accommodations/{id}/metrics` | Retrieve accommodation metrics; requires `HOST`. |
+| `POST` | `/api/booking` | Create a booking. |
+| `GET` | `/api/booking/user` | Retrieve personal bookings. |
+| `GET` | `/api/booking/host` | Retrieve received bookings; requires `HOST`. |
+| `POST` | `/api/booking/{id}/confirm` | Confirm a booking; requires `HOST`. |
+| `POST` | `/api/booking/{id}/cancel` | Cancel a booking. |
+| `POST` | `/api/comments` | Submit a review. |
+| `GET` | `/api/comments/accommodation/{AccommodationsId}` | Retrieve accommodation reviews. |
+| `POST` | `/api/comments/reply` | Reply to a review; requires `HOST`. |
+| `POST` | `/api/images` | Upload an image; requires authentication. |
+| `DELETE` | `/api/images?id={id}` | Delete an image; requires `HOST`. |
 
-El catálogo completo de endpoints, parámetros, respuestas y esquemas se encuentra en la [especificación OpenAPI en español](landbnb/src/main/resources/landbnb.yaml); también se incluye una [versión en inglés](landbnb/src/main/resources/landbnb_en.yaml). Los archivos YAML pueden importarse en un visor OpenAPI compatible; su presencia en el repositorio no implica que Swagger UI esté habilitado en el servidor.
+The complete endpoint catalog, parameters, responses and schemas are available in the [English OpenAPI specification](landbnb/src/main/resources/landbnb_en.yaml) and the [Spanish OpenAPI specification](landbnb/src/main/resources/landbnb.yaml). These YAML files can be imported into a compatible OpenAPI viewer; Swagger UI is not included as a server dependency.
 
-### Ejemplo de autenticación
+### Authentication example
 
-Una solicitud de inicio de sesión puede realizarse mediante `curl`.
+A login request can be submitted using `curl` with the credentials of an existing account.
 
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"usuario@ejemplo.com","password":"Password123"}'
+  -d '{"email":"user@example.com","password":"Password123"}'
 ```
 
-La respuesta exitosa contiene un campo `token`; debe enviarse en las rutas protegidas mediante la cabecera `Authorization: Bearer <TOKEN>`.
+A successful response contains a `token` field; protected requests must include the `Authorization: Bearer <TOKEN>` header.
 
-## Seguridad
+## Security
 
-La aplicación utiliza **Spring Security** y **JWT** para controlar el acceso a los recursos; los permisos se establecen según el estado de autenticación y los roles `USER` y `HOST`. Se emplea BCrypt para el tratamiento de contraseñas; la configuración de CORS permite definir los orígenes autorizados para el frontend.
+The application uses Spring Security and JWT to control access to resources; permissions are based on authentication status and the `USER` and `HOST` roles. Passwords are hashed using BCrypt. CORS configuration defines the allowed frontend origins.
 
-La carga de imágenes admite archivos **JPG, PNG y WEBP** con un tamaño máximo de **5 MB**; la eliminación de imágenes se encuentra restringida a anfitriones. No deben publicarse claves JWT, contraseñas de correo, credenciales de base de datos ni secretos de Cloudinary.
+Image uploads accept JPG, PNG and WEBP files with a controller-level size limit of 5 MB; image deletion is restricted to hosts. JWT secrets, email passwords, database credentials and Cloudinary secrets must not be published.
 
-## Pruebas
+## Testing
 
-El proyecto contiene pruebas unitarias y de integración para autenticación, permisos, alojamientos, reservas, reseñas y seguridad; las pruebas de integración disponen de una configuración con **H2 en memoria**, sin necesidad de utilizar la base de datos MySQL principal.
+The project includes unit and integration tests covering authentication, authorization, accommodations, bookings, reviews and security; integration tests use an H2 in-memory database configuration instead of the main MySQL database.
 
-Para ejecutar las pruebas configuradas con Gradle.
+Run the configured Gradle tests.
 
 ```bash
 ./gradlew test
 ```
 
-Para generar el archivo JAR.
+Build the executable JAR.
 
 ```bash
 ./gradlew bootJar
 ```
 
-## Licencia
+## License
 
-El repositorio incluye la **GNU General Public License, versión 2 (GPL-2.0)**; las condiciones de uso, distribución y modificación se encuentran en el archivo [LICENSE](LICENSE).
+This repository includes the GNU General Public License, version 2 (GPL-2.0); see the [LICENSE](LICENSE) file for the terms of use, distribution and modification.
 
 ---
 
 <div align="center">
 
-**Land BnB** · Proyecto de programación avanzada
+**Land BnB** · Advanced Programming Project
 
-[Repositorio de GitHub](https://github.com/St0rm20/land-bnb)
+[GitHub Repository](https://github.com/St0rm20/land-bnb)
 
 </div>
